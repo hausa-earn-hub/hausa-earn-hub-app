@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="ha"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B6B3A"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>Hausa Earn Hub</title>
+<style>
+:root{--g:#0B6B3A;--g2:#14a064;--gold:#F2B705;--bg:#F3F7F4;--c:#fff;--t:#14211a;--m:#5b6a61;--ln:#e1e9e4}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1612;--c:#17221c;--t:#e9f2ec;--m:#9db0a4;--ln:#25352c}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{font-family:system-ui,Roboto,sans-serif;background:var(--bg);color:var(--t);display:flex;flex-direction:column;max-width:560px;margin:auto}
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px;font-size:15px;line-height:1}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--gold);color:#14211a;display:grid;place-items:center;font-style:normal;font-size:13px}
+.logo small{display:block;color:var(--gold);font-size:11px;letter-spacing:2px}
+.lang{background:#ffffff26;color:#fff;border:0;border-radius:20px;padding:7px 12px;font-weight:700}
+main{flex:1;overflow:auto;padding:14px}
+h2{font-size:18px;margin:4px 0 10px}h3{font-size:14px;color:var(--m);margin:16px 0 8px}
+.hero{background:linear-gradient(135deg,var(--g),#0a4d2b);color:#fff;border-radius:18px;padding:18px}
+.hero p{opacity:.9;margin-top:6px;font-size:14px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--c);color:var(--t);font-size:15px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--c);border:1px solid var(--ln);border-radius:14px;padding:14px;text-align:left;color:var(--t);font-size:14px;font-weight:600}
+.tile span{display:block;font-size:24px;margin-bottom:6px}
+.card{background:var(--c);border:1px solid var(--ln);border-radius:14px;margin-bottom:10px;padding:12px 14px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}.card p{margin:10px 0;color:var(--m);line-height:1.5;font-size:14px;white-space:pre-line}
+.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px;border:0}
+.note{background:#fff6d6;color:#5a4500;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px;line-height:1.4}
+nav{display:flex;background:var(--c);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:0;border:0;padding:8px 2px;color:var(--m);font-size:11px;font-weight:600}
+nav button span{display:block;font-size:20px}nav .on{color:var(--g2)}
+.back{background:0;border:0;color:var(--g2);font-weight:700;margin-bottom:8px;font-size:14px}
+.ob{position:fixed;inset:0;background:linear-gradient(160deg,var(--g),#073d22);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;z-index:9}
+.ob .big{font-size:64px}.ob p{opacity:.92;line-height:1.5;margin:10px 0 22px;max-width:340px}
+.ob .btn{background:var(--gold);color:#14211a;margin:4px}
+</style></head><body><div id="app"></div>
+<script>
+// ===== CONFIG: edit these =====
+const CFG={email:"youremail@example.com",whatsapp:"2348000000000"};
+// ===== TEXT (ha, en) =====
+const U={
+home:["Gida","Home"],learn:["Koyi","Learn"],jobs:["Ayyuka","Jobs"],aff:["Affiliate","Affiliate"],more:["Ƙari","More"],
+vids:["Bidiyo","Videos"],safe:["Tsaro","Safety"],about:["Game da Mu","About Us"],contact:["Tuntuɓe Mu","Contact Us"],prof:["Bayanana","Profile"],
+hi:["Barka da zuwa","Welcome"],sub:["Koyi ƙwarewa, nemi ayyuka na gaskiya, kuma ka kare kanka daga damfara.","Learn skills, find genuine jobs, and protect yourself from scams."],
+srch:["Bincika darasi, aiki, bidiyo…","Search lessons, jobs, videos…"],none:["Ba a sami komai ba.","Nothing found."],
+feat:["Abubuwan da aka zaɓa","Featured"],open:["Buɗe shafin hukuma","Open official page"],back:["‹ Koma","‹ Back"],
+nj:["Kada ka taɓa biyan kuɗi domin samun aiki. Ka tabbatar da kowane aiki a shafin hukuma. Babu tabbacin samun kuɗi.","Never pay to get a job. Verify every job on the official site. Income is never guaranteed."],
+na:["Kwamishin affiliate yana samuwa ne kawai idan wani ya yi siyayya mai inganci ta hanyar hanyarka. Babu tabbacin samun kuɗi.","Affiliate commission is earned only when someone makes a qualifying purchase through your link. Income is never guaranteed."],
+ab:["Hausa Earn Hub manhaja ce ta ilimi ga masu jin Hausa. Muna koyar da ƙwarewar intanet, mu nuna ayyuka da shirye-shirye na gaskiya, kuma mu koya maka gane damfara. Ba ma yin alƙawarin samun kuɗi, ba ma karɓar kuɗi daga hannunka, kuma ba ma tambayar kalmar sirri ko OTP.\n\nMa'aikatan manhajar na iya samun kuɗi ta tallace-tallace da kwamishin affiliate; za mu bayyana hakan a fili.","Hausa Earn Hub is an education app for Hausa speakers. We teach online skills, list genuine jobs and programmes, and show you how to spot scams. We never promise income, never take money from you, and never ask for passwords or OTPs.\n\nThe owner may earn from ads and affiliate commissions; we state this openly."],
+nm:["Suna","Name"],st:["Jiha","State"],sv:["Ajiye","Save"],pn:["Ana ajiye bayananka a wayarka kawai.","Your details are saved on this phone only."],
+em:["Aika imel","Send email"],wa:["Tuntuɓe ta WhatsApp","Chat on WhatsApp"],next:["Na gaba","Next"],go:["Fara","Start"],
+o1:["Koyi ƙwarewa ta intanet","Learn online skills"],o1d:["Darussa masu sauƙi cikin Hausa da Turanci.","Simple lessons in Hausa and English."],
+o2:["Ayyuka na gaskiya","Genuine opportunities"],o2d:["Muna nuna ayyuka masu sharuɗɗa bayyanannu da hanyoyin hukuma kawai.","Only opportunities with clear conditions and official links."],
+o3:["Ka kare kanka","Stay safe"],o3d:["Ka koyi gane damfara da shafukan zuba jari na ƙarya.","Learn to spot scams and fake investment sites."]};
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+// ===== CONTENT: edit/add items here. t=title, d=description [ha,en], u=link, ic=icon =====
+const D={
+learn:[
+{ic:"🤝",t:["Affiliate Marketing","Affiliate Marketing"],d:["Kana tallata kayan wani kamfani da hanyarka ta musamman. Idan wani ya sayi kaya ta hanyar, kamfanin na iya biyanka kwamishin.\n1. Zaɓi kayan da ka sani\n2. Yi rajista a shirin kamfani\n3. Raba hanyarka da gaskiya\nKwamishin yana zuwa ne kawai idan an yi siyayya mai inganci.","You promote a company's product with your own tracking link. If someone buys through it, the company may pay a commission.\n1. Pick products you know\n2. Join the company's programme\n3. Share your link honestly\nCommission is paid only on qualifying purchases."]},
+{ic:"💻",t:["Freelancing","Freelancing"],d:["Kana yin aiki ga abokan ciniki ta intanet: rubutu, zane, fassara, taimakon ofis. Fara da ƙwarewa ɗaya, ƙirƙiri samfurin aiki, sannan ka nemi ƙananan ayyuka.","You do online work for clients: writing, design, translation, admin help. Start with one skill, build a sample portfolio, then apply for small jobs."]},
+{ic:"🎬",t:["Ƙirƙirar Abun Ciki","Content Creation"],d:["Yi bidiyo ko rubutu kan abin da ka iya, cikin Hausa. Ka kasance mai ƙwazo; ƙara yawan mabiya yana ɗaukar lokaci.","Make videos or posts about what you know, in Hausa. Be consistent; growing an audience takes time."]},
+{ic:"📣",t:["Digital Marketing","Digital Marketing"],d:["Ka koyi tallata kasuwanci ta WhatsApp, Facebook da Instagram: rubuta talla mai kyau, ɗaukar hoto, da auna sakamako.","Learn to promote businesses on WhatsApp, Facebook and Instagram: good ad copy, photos, and measuring results."]},
+{ic:"⌨️",t:["Rubutu da Fassara","Writing & Translation"],d:["Hausa harshe ne mai buƙata. Za ka iya fassara rubutu tsakanin Hausa da Turanci ko rubuta labarai.","Hausa is in demand. You can translate between Hausa and English or write articles."]}],
+jobs:[
+{ic:"🌍",t:["Upwork","Upwork"],d:["Dandalin freelancing na duniya. Kyauta ne yin rajista. Bukata: ƙwarewa, bayanan ka, da samfurin aiki.","Global freelancing marketplace. Free to join. Requirements: a skill, a complete profile and work samples."],u:"https://www.upwork.com"},
+{ic:"🛠️",t:["Fiverr","Fiverr"],d:["Ka sayar da ƙaramin aiki (gig) ɗinka. Kyauta ne buɗe asusu; dandalin yana cire kaso daga abin da ka samu.","Sell your own small services (gigs). Free to open an account; the platform takes a fee from earnings."],u:"https://www.fiverr.com"},
+{ic:"🏠",t:["Remote.co","Remote.co"],d:["Jerin ayyukan nesa daga kamfanoni. Karanta sharuɗɗan kowane aiki kafin ka nema.","Remote jobs listed by companies. Read each job's conditions before applying."],u:"https://remote.co/remote-jobs/"},
+{ic:"🇳🇬",t:["Jobberman Nigeria","Jobberman Nigeria"],d:["Shafin ayyuka a Najeriya. Ka nemi aiki kai tsaye; kada ka biya kowa kuɗi.","Nigerian job board. Apply directly; never pay anyone to get a job."],u:"https://www.jobberman.com"}],
+aff:[
+{ic:"🛒",t:["Jumia KOL / Affiliate","Jumia KOL / Affiliate"],d:["Shirin kamfanin Jumia na tallata kaya a Najeriya. Duba sharuɗɗa da kaso a shafin hukuma.\nTip: Raba kaya da ka sani da gaske, ka faɗi cewa kana iya samun kwamishin.","Jumia's programme for promoting products in Nigeria. Check terms and rates on the official page.\nTip: Share products you genuinely know and disclose you may earn a commission."],u:"https://kol.jumia.com"},
+{ic:"📦",t:["Amazon Associates","Amazon Associates"],d:["Shirin affiliate na Amazon. Yana buƙatar shafi ko tashar da ke da abun ciki. Karanta sharuɗɗa a shafin hukuma.","Amazon's affiliate programme. Needs a site or channel with content. Read the terms on the official page."],u:"https://affiliate-program.amazon.com"},
+{ic:"💳",t:["ClickBank","ClickBank"],d:["Kasuwar kayan dijital. Ka yi hankali: zaɓi kaya masu inganci kuma kada ka yi ƙarya wajen talla.","Marketplace of digital products. Be careful: choose quality products and never make false claims."],u:"https://www.clickbank.com"}],
+vids:[
+{ic:"▶️",t:["Affiliate Marketing a Hausa","Affiliate Marketing in Hausa"],d:["Nemi bidiyoyi a YouTube.","Search videos on YouTube."],u:yt("affiliate marketing Hausa")},
+{ic:"▶️",t:["Freelancing ga Mafari","Freelancing for Beginners"],d:["Nemi bidiyoyi a YouTube.","Search videos on YouTube."],u:yt("freelancing for beginners Nigeria")},
+{ic:"▶️",t:["Digital Marketing","Digital Marketing"],d:["Nemi bidiyoyi a YouTube.","Search videos on YouTube."],u:yt("digital marketing tutorial")},
+{ic:"▶️",t:["Koyon Turanci","Learn English"],d:["Nemi bidiyoyi a YouTube.","Search videos on YouTube."],u:yt("learn English for beginners Hausa")}],
+safe:[
+{ic:"🚫",t:["Kada ka biya domin aiki","Never pay for a job"],d:["Ayyuka na gaskiya ba sa neman kuɗin rajista, na horo ko na 'tabbatarwa'. Idan an nemi kuɗi, ka guje shi.","Genuine employers don't charge registration, training or 'verification' fees. If money is requested, walk away."]},
+{ic:"📈",t:["Zuba jari na ƙarya","Fake investment platforms"],d:["Alamu: alƙawarin riba mai yawa cikin ƙanƙanin lokaci, 'ninka kuɗinka', matsa lamba, da neman ka kawo wasu mutane. Duk waɗannan alamun damfara ne.","Red flags: huge fast returns, 'double your money', pressure to act now, and recruiting others. All signs of a scam."]},
+{ic:"🔐",t:["Kare asusunka","Protect your accounts"],d:["Kada ka taɓa bayar da kalmar sirrin banki, PIN ko OTP ga kowa, ko da ya ce daga banki ne. Yi amfani da kalmar sirri mai ƙarfi da tabbatarwa matakai biyu.","Never share bank passwords, PINs or OTPs, even with someone claiming to be your bank. Use strong passwords and two-step verification."]},
+{ic:"🔗",t:["Tabbatar da hanyoyi","Check links"],d:["Duba cewa adireshin shafin daidai yake. Kada ka buɗe hanyoyin da aka turo maka ta WhatsApp ba tare da tabbatarwa ba.","Check the web address carefully. Don't open links sent on WhatsApp without verifying them."]},
+{ic:"📞",t:["Idan an damfare ka","If you're scammed"],d:["Tuntuɓi bankinka nan da nan, adana shaidu (hotuna, saƙonni), sannan ka kai rahoto ga 'yan sanda ko hukumar EFCC.","Contact your bank immediately, keep evidence (screenshots, messages), and report to the police or the EFCC."]}]};
+// ===== APP =====
+const S={l:"ha",ob:0,p:{n:"",s:""}};let tab="home",sub="",q="",step=0;
+try{Object.assign(S,JSON.parse(localStorage.getItem("heh")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("heh",JSON.stringify(S))}catch(e){}};
+const i=S=>S.l==="ha"?0:1,pk=a=>a[i(S)],t=k=>pk(U[k]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const card=x=>`<details class=card><summary><span style="font-size:22px">${x.ic}</span>${pk(x.t)}</summary><p>${pk(x.d)}</p>${x.u?`<a class=btn href="${x.u}" target=_blank rel="noopener noreferrer">${t("open")}</a>`:""}</details>`;
+const list=a=>a.map(card).join("");
+const go=(a,b)=>{tab=a;sub=b||"";q="";render()};
+function body(){
+ if(q.trim()){const all=[].concat(D.learn,D.jobs,D.aff,D.vids,D.safe),k=q.toLowerCase();
+  const r=all.filter(x=>(pk(x.t)+pk(x.d)).toLowerCase().includes(k));return r.length?list(r):`<p>${t("none")}</p>`}
+ if(tab==="home")return `<div class=hero><h2>${t("hi")}${S.p.n?", "+esc(S.p.n):""}!</h2><p>${t("sub")}</p></div>
+ <h3>${t("feat")}</h3><div class=grid>${[["learn","📚","learn"],["jobs","💼","jobs"],["aff","🤝","aff"],["more","🎥","vids"],["more","🛡️","safe"],["more","ℹ️","about"]].map(x=>`<button class=tile onclick="go('${x[0]}','${x[2]==x[0]?"":x[2]}')"><span>${x[1]}</span>${t(x[2])}</button>`).join("")}</div>`;
+ if(tab==="learn")return `<h2>📚 ${t("learn")}</h2>${list(D.learn)}`;
+ if(tab==="jobs")return `<h2>💼 ${t("jobs")}</h2><div class=note>${t("nj")}</div>${list(D.jobs)}`;
+ if(tab==="aff")return `<h2>🤝 ${t("aff")}</h2><div class=note>${t("na")}</div>${list(D.aff)}`;
+ if(!sub)return `<h2>${t("more")}</h2><div class=grid>${[["vids","🎥"],["safe","🛡️"],["about","ℹ️"],["contact","✉️"],["prof","👤"]].map(x=>`<button class=tile onclick="go('more','${x[0]}')"><span>${x[1]}</span>${t(x[0])}</button>`).join("")}</div>`;
+ const bk=`<button class=back onclick="go('more')">${t("back")}</button>`;
+ if(sub==="vids")return bk+`<h2>🎥 ${t("vids")}</h2>${list(D.vids)}`;
+ if(sub==="safe")return bk+`<h2>🛡️ ${t("safe")}</h2>${list(D.safe)}`;
+ if(sub==="about")return bk+`<h2>ℹ️ ${t("about")}</h2><div class=card><p>${pk(U.ab)}</p></div>`;
+ if(sub==="contact")return bk+`<h2>✉️ ${t("contact")}</h2><p style="margin-bottom:12px"><a class=btn href="mailto:${CFG.email}">${t("em")}</a></p><a class=btn href="https://wa.me/${CFG.whatsapp}" target=_blank rel=noopener>${t("wa")}</a>`;
+ return bk+`<h2>👤 ${t("prof")}</h2><label>${t("nm")}</label><input id=pn value="${esc(S.p.n)}"><label>${t("st")}</label><input id=ps value="${esc(S.p.s)}"><button class=btn onclick="S.p={n:pn.value,s:ps.value};save();alert('✓')">${t("sv")}</button><p class=card style="margin-top:12px;font-size:13px">${t("pn")}</p>`}
+function render(){
+ if(!S.ob){const o=[["🌍",U.o1,U.o1d],["💼",U.o2,U.o2d],["🛡️",U.o3,U.o3d]][step];
+  app.innerHTML=`<div class=ob><div class=logo style="font-size:20px"><i>HEH</i><div>HAUSA EARN<small>HUB</small></div></div><div class=big style="margin-top:24px">${o[0]}</div><h2>${pk(o[1])}</h2><p>${pk(o[2])}</p>
+  <div><button class=btn onclick="S.l='ha';save();render()">Hausa</button><button class=btn onclick="S.l='en';save();render()">English</button></div><br>
+  <button class=btn onclick="${step<2?"step++":"S.ob=1;save()"};render()">${step<2?t("next"):t("go")}</button></div>`;return}
+ app.innerHTML=`<header><div class=logo><i>HEH</i><div>HAUSA EARN<small>HUB</small></div></div><button class=lang onclick="S.l=S.l==='ha'?'en':'ha';save();render()">${S.l==="ha"?"EN":"HA"}</button></header>
+ <main id=main>${tab==="home"||q?`<input id=q placeholder="🔍 ${t("srch")}" value="${esc(q)}" oninput="q=this.value;main.querySelector('#res').innerHTML=body()">`:""}<div id=res>${body()}</div></main>
+ <nav>${[["home","🏠"],["learn","📚"],["jobs","💼"],["aff","🤝"],["more","⋯"]].map(x=>`<button class="${tab===x[0]?"on":""}" onclick="go('${x[0]}')"><span>${x[1]}</span>${t(x[0])}</button>`).join("")}</nav>`}
+const app=document.getElementById("app");render();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
